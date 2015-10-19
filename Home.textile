@@ -1,30 +1,57 @@
 Welcome to the Linux-QT-e wiki!
 == 2015年10月19日
-1在主机上，从 Workstation 菜单栏中选择[虚拟机] > [安装 VMware Tools]。如果安装了早期版本的 VMware Tools，则菜单项为[更新 VMware Tools]。
-2在虚拟机中，以 root 身份登录客户机操作系统，然后打开终端窗口。
-3运行不带参数的 mount 命令以确定 Linux 分发版本是否已自动挂载 VMware Tools 虚拟 CD-ROM 映像。如果已挂载 CD-ROM 设备，则将列出 CD-ROM 设备及其挂载点，如下所示：/dev/cdrom on /mnt/cdrom type iso9660 (ro,nosuid,nodev)
-4如果未挂载 VMware Tools 虚拟 CD-ROM 映像，请挂载 CD-ROM 驱动器。a如果挂载点目录尚不存在，请创建目录。mkdir /mnt/cdrom
-某些 Linux 分发版本使用不同的挂载点名称。例如，一些分发版本的挂载点是 /media/VMware Tools，而不是 /mnt/cdrom。修改命令以反映您的分发版本所使用的约定。b挂载 CD-ROM 驱动器。mount /dev/cdrom /mnt/cdrom某些 Linux 版本使用不同的设备名称或采取不同的方式组织 /dev 目录。如果 CD-ROM 驱动器不是 /dev/cdrom，或者如果 CD-ROM 的挂载点不是 /mnt/cdrom，请修改命令以反映您的分发版本所使用的约定。
-5转到工作目录，例如 /tmp。cd /tmp
-6在安装 VMware Tools 之前，删除任何先前的 vmware-tools-distrib 目录。此目录的位置取决于先前执行安装时所指定的位置。通常情况下，此目录位于 /tmp/vmware-tools-distrib 中。
-7列出挂载点目录的内容，并记下 VMware Tools tar 安装程序的文件名。
-ls mount-point
-8解压缩安装程序。
-tar zxpf /mnt/cdrom/VMwareTools-x.x.x-yyyy.tar.gz
-值 x.x.x 是产品版本号，yyyy 是产品发行版本的内部版本号。
-如果尝试在 RPM 安装之上执行 tar 安装，或者在 tar 安装上执行 RPM 安装，安装程序将检测到先前的安装，并且必须转换安装程序数据库格式，而后才能继续。
-9如有必要，请卸载 CD-ROM 映像。
-umount /dev/cdrom 
-如果 Linux 分发版本已自动挂载 CD-ROM，则不需要卸载映像。
-10运行安装程序并配置 VMware Tools。
-cd vmware-tools-distrib
-./vmware-install.pl
-通常情况下，运行完安装程序文件之后会运行 vmware-config-tools.pl 配置文件。
-11如果默认值符合您的配置，则请按照提示接受默认值。
-12按照脚本末尾的说明操作。 
+bq. 1在主机上，从 Workstation 菜单栏中选择[虚拟机] > [安装 VMware Tools]。如果安装了早期版本的 VMware Tools，则菜单项为[更新 VMware Tools]。
+bq. 2在虚拟机中，以 root 身份登录客户机操作系统，然后打开终端窗口。
+bq. 3运行不带参数的 mount 命令以确定 Linux 分发版本是否已自动挂载 VMware Tools 虚拟 CD-ROM 映像。如果已挂载 CD-ROM 设备，则将列出 CD-ROM 设备及其挂载点，如下所示：/dev/cdrom on /mnt/cdrom type iso9660 (ro,nosuid,nodev)
+bq. 4如果未挂载 VMware Tools 虚拟 CD-ROM 映像，请挂载 CD-ROM 驱动器。a如果挂载点目录尚不存在，请创建目录。mkdir /mnt/cdrom
+bq. 某些 Linux 分发版本使用不同的挂载点名称。例如，一些分发版本的挂载点是 /media/VMware Tools，而不是 /mnt/cdrom。修改命令以反映您的分发版本所使用的约定。b挂载 CD-ROM 驱动器。mount /dev/cdrom /mnt/cdrom某些 Linux 版本使用不同的设备名称或采取不同的方式组织 /dev 目录。如果 CD-ROM 驱动器不是 /dev/cdrom，或者如果 CD-ROM 的挂载点不是 /mnt/cdrom，请修改命令以反映您的分发版本所使用的约定。
+bq. 5转到工作目录，例如 /tmp。cd /tmp
+bq. 6在安装 VMware Tools 之前，删除任何先前的 vmware-tools-distrib 目录。此目录的位置取决于先前执行安装时所指定的位置。通常情况下，此目录位于 /tmp/vmware-tools-distrib 中。
+bq. 7列出挂载点目录的内容，并记下 VMware Tools tar 安装程序的文件名。
+bq. ls mount-point
+bq. 8解压缩安装程序。
+bq. tar zxpf /mnt/cdrom/VMwareTools-x.x.x-yyyy.tar.gz
+bq. 值 x.x.x 是产品版本号，yyyy 是产品发行版本的内部版本号。
+bq. 如果尝试在 RPM 安装之上执行 tar 安装，或者在 tar 安装上执行 RPM 安装，安装程序将检测到先前的安装，并且必须转换安装程序数据库格式，而后才能继续。
+bq. 9如有必要，请卸载 CD-ROM 映像。
+bq. umount /dev/cdrom 
+bq. 如果 Linux 分发版本已自动挂载 CD-ROM，则不需要卸载映像。
+bq. 10运行安装程序并配置 VMware Tools。
+bq. cd vmware-tools-distrib
+bq. ./vmware-install.pl
+bq. 通常情况下，运行完安装程序文件之后会运行 vmware-config-tools.pl 配置文件。
+bq. 11如果默认值符合您的配置，则请按照提示接受默认值。
+bq. 12按照脚本末尾的说明操作。 
 
 设置可以使用root进行登录
-sudo gedit /usr/share/lightdm/lightdm.conf.d/50-ubuntu.conf
-greeter-show-manual-login=true
-sudo passwd root
+bq. sudo gedit /usr/share/lightdm/lightdm.conf.d/50-ubuntu.conf
+bq. greeter-show-manual-login=true
+bq. sudo passwd root
 设置密码
+
+设置编译工具
+
+bq. 4、配置下编译环境路径 在控制台下输入 gedit /root/.bashrc 等一会出来文本编辑器后在文件最后（最后一行）加上下面代码。
+bq. export PATH=/usr/local/arm/4.3.2/bin:$PATH
+bq. 保存关闭后，注销当前用户，用root账号重新登录系统（使刚刚添加的环境变量生效）。
+bq. 此时你可以在控制台输入： arm-linux-gcc -v 如果安装成功将会输出 arm-linux-gcc的版本号。
+
+bq. 若想让它在非超级用户下使用那。首先，以非超级用户登入。
+bq. 1、 输入命令：vi ～/.bashrc编辑.bashrc文件，在文件末尾加入如上面的内容
+bq. export PATH=/usr/local/arm/4.3.2/bin:$PATH
+
+bq. 2、输入命令：gedit /etc/profile
+bq. 在文件的末尾加上：PATH=/usr/local/arm/4.3.2/bin:$PATH
+
+配置cross-4.2.2-eabi.tar.bz2
+***
+
+bq. #cd /forlinx (进入/forlinx 目录)
+bq. #mkdir /usr/local/arm （创建目录，若目录已存在会提示错误，跳过即可）
+bq. #tar jxvf cross-4.2.2-eabi.tar.bz2 -C /usr/local/arm/
+bq. （编译器解压到/usr/local/arm）
+bq. 在跟上面一样的步骤添加路径
+bq. 均/usr/local/arm/4.2.2-eabi/usr/bin
+
+
+
