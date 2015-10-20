@@ -53,5 +53,10 @@ bq. （编译器解压到/usr/local/arm）
 bq. 在跟上面一样的步骤添加路径
 bq. 均/usr/local/arm/4.2.2-eabi/usr/bin
 
+在Ubuntu下面的softwarecenter中  search QT Creater安装
+***
+
+bq. bq. 1、按照TA6410的开发板手册，编译一个QTeverywhere， 使用QT制作界面，然后使用嵌入式的QT编译。
+bq. bq. 2、步骤参考手册。
 
 
