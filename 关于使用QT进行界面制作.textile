@@ -1,0 +1,188 @@
+建立工程
+***
+
+bq.   First: project->QT widgect Application;
+bq.   Second: Set the modle, shodow path,(会将debug与release分开在单独文件夹)
+bq.   Third:Set class name, usually do not change it;
+
+
+
+Code
+***
+
+bq.   MainWindow::MainWindow(QWidget *parent) 
+bq.       QMainWindow(parent),
+bq.       ui(new Ui::MainWindow)
+bq.  {
+bq.       ui->setupUi(this);
+bq.       ui->pushButton1->setText("xinchuangkou");  //这里可以看到，与GUI的控件ID一样，是一样的编程思想
+bq.   }
+
+关于中文使用
+***
+
+bq. 设置字符串编码，可以使用QTextCodec类的setCodecForTr()函数，一般的使用方法就是在要进行编码转换之前调用该函数，下面我们在main.cpp文件中添加代码：
+
+bq. #include <QtGui/QApplication>
+bq. #include "mainwindow.h"
+bq. #include <QTextCodec>  //添加头文件
+bq. int main(int argc, char *argv[])
+bq. {
+bq.    QApplication a(argc, argv);
+bq.    QTextCodec::setCodecForTr(QTextCodec::codecForLocale()); //设置编码
+bq.    MainWindow w;
+bq.    w.show();
+bq.    return a.exec();
+bq. }
+
+bq. 因为我们要在MainWindow类中进行编码转换，所以要在创建w对象以前调用该函数。这里的codecForLocale()函数返回适合本地环境的编码，当然，也可以指定编码，例如要设置为“GB2312”，可以使用下面的代码：
+bq. QTextCodec::setCodecForTr(QTextCodec::codecForName("GB2312"));
+bq. 当设置完编码后，就要在显示中文字符串的地方使用tr()函数，这里我们需要将修改按钮显示文本的代码更改为：
+bq. ui->pushButton->setText(tr("新窗口"));
+bq. 现在运行程序，可以发现中文已经可以正常显示了。这里提示一下，如果感觉编辑器中的字体太小，可以使用Ctrl + +（同时按下Ctrl和加号键）来进行放大，使用Ctrl+ -可以缩小。
+
+关于多窗口界面的实现：
+
+bq. 其实实现的方式比使用UCGUI要简单，可以在Edit界面下
+bq. 选择 ADD New File
+bq. 选择QT， Qt Designer Form Class ，设置你想要的类的名称。
+bq. 在然后在设置信号与槽， 键入信号与槽界面（F4），在按钮上，按下鼠标，拖向窗体。
+bq. 就是把按钮的动作当作信号，窗体作为槽。
+bq. 在主界面的main.cpp中，
+bq. #include "mainwindow.h"
+bq. #include <QApplication>
+bq. #include <QTextCodec>
+bq. #include"logindlg.h"
+bq. int main(int argc, char *argv[])
+bq. {
+bq.     QApplication a(argc, argv);
+bq.     MainWindow w;
+bq.     LoginDlg dlg;  //set up new dlg class 申明一个刚才建立的LoginDlg类的对象
+bq.     if(dlg.exec()==QDialog::Accepted)  //如果是执行了 Accepted，动作（Accepted自己做了关闭LoginDlg窗体的动作）
+bq.     {
+bq.         w.show();
+bq.         return a.exec();
+bq.     }
+bq.     else return 0;
+bq. }
+
+bq.  在这里，我们先创建了LoginDlg类的对象dlg，然后让dlg运行，即执行exec()函数，并判断对话框的返回值，如果是按下了登录按钮，那么返回值应该是Accepted，这时就显示主窗口，并正常执行程序；如果没有按下登录按钮，那么就结束程序。
+
+在主窗体上添加动作或者界面跳转
+***
+
+bq. 主窗体中选择，按钮，右键  Go To Slot 
+bq. 选择clicked()函数，确认后，会自动打开mainwindow.cpp文件，里面出现了下面的
+bq. void MainWindow::on_pushButton1_clicked() 函数， 这个函数已经在mainwindow.h中声明过了。
+bq. 引用咱们前面做好的LoginDlg类，就可以进行一些代码操作。
+bq. #include "mainwindow.h"
+bq. #include "ui_mainwindow.h"
+bq. #include"logindlg.h"   //前面定义好的文件
+bq. MainWindow::MainWindow(QWidget *parent) :
+bq.     QMainWindow(parent),
+bq.     ui(new Ui::MainWindow)
+bq. {
+bq.     ui->setupUi(this);
+bq.     ui->pushButton1->setText("新窗口");
+bq. }
+
+bq. MainWindow::~MainWindow()
+bq. {
+bq.     delete ui;
+bq. }
+
+bq. void MainWindow::on_pushButton1_clicked()
+bq. {
+bq.     LoginDlg *dlg = new LoginDlg(this);
+bq.     dlg->show();   //按下按键后显示新的Dlg
+bq. }
+bq. 一些使用技巧
+bq. void LoginDlg::on_loginButton_clicked()
+bq. {
+bq.     // 判断用户名和密码是否正确，
+bq.     // 如果错误则弹出警告对话框
+bq.         if(ui->userlineEdit->text() == tr("yafeilinux") &&
+bq.                ui->pwdlineEdit->text() == tr("123456"))
+bq.         {
+bq.            accept();
+bq.         } else {
+bq.            QMessageBox::warning(this, tr("Waring"),
+bq.                                  tr("user name or password error!"),
+bq.                                  QMessageBox::Yes);
+bq.         }
+bq. }
+
+
+bq. 3.对于输入的密码，我们常见的是显示成小黑点的样式。下面点击logindialog.ui文件进入设计模式，然后选中界面上的密码行编辑器，在属性编辑器中将echoMode属性选择为Password。这时再次运行程序，可以看到密码显示已经改变了。如下图所示。
+
+bq.        当然，除了在属性编辑器中进行更改，也可以在loginDialog类的构造函数中使用setEchoMode(QLineEdit::Password)函数来设置。
+
+bq. 4.在行编辑器的属性栏中还可以设置占位符，就是没有输入信息前的一些提示语句。例如将密码行编辑器的placeholderText属性更改为“请输入密码”，将用户名行编辑器的更改为“请输入用户名”，运行效果如下图所示。
+
+bq. 5.对于行编辑器，还有一个问题就是，比如我们输入用户名，在前面添加了一个空格，这样也可以保证输入是正确的，这个可以使用QString类的trimmed()函数来实现，它可以去除字符串前后的空白字符。下面将logindialog.cpp文件中登录按钮单击信号槽函数中的判断代码更改为：
+bq. if(ui->usrLineEdit->text().trimmed() == tr("yafeilinux")
+bq.             && ui->pwdLineEdit->text() == tr("123456"))
+bq. 这时运行程序，已经实现相应的功能了。
+
+bq. 6.最后，当登录失败后，我们希望可以清空用户名和密码信息，并将光标定位到用户名输入框中。这个可以通过在判断用户名和密码错误后添加相应的代码来实现：
+bq. void LoginDialog::on_loginBtn_clicked()
+bq. {
+bq.     // 判断用户名和密码是否正确，如果错误则弹出警告对话框
+bq.     if(ui->usrLineEdit->text().trimmed() == tr("yafeilinux")
+bq.            && ui->pwdLineEdit->text() == tr("123456"))
+bq.     {
+bq.        accept();
+bq.     } else {
+bq.        QMessageBox::warning(this, tr("Waring"),
+bq.                              tr("user name or password error!"),
+bq.                              QMessageBox::Yes);
+bq.        // 清空内容并定位光标
+bq.        ui->usrLineEdit->clear();
+bq.        ui->pwdLineEdit->clear();
+bq.        ui->usrLineEdit->setFocus();
+bq.     }
+bq. }
+
+一、鼠标事件
+***
+
+bq. 1.新建Qt Gui应用，项目名称为“myEvent”，基类更改为QWidget，类名为Widget。
+
+bq. 2.完成项目创建后，在设计模式向界面上拖入一个Push Button。
+
+bq. 3.在widget.h文件添加鼠标按下事件处理函数声明：
+bq. protected:
+bq.     void mousePressEvent(QMouseEvent *);
+
+bq. 4.到widget.cpp文件中先添加头文件包含：
+bq. #include <QMouseEvent>
+bq. 然后在下面添加函数的定义：
+bq. void Widget::mousePressEvent(QMouseEvent *e)
+bq. {
+bq.    ui->pushButton->setText(tr("(%1,%2)").arg(e->x()).arg(e->y()));
+bq. }
+bq. 这里的arg()里的参数分别用来填充%1和%2处的内容，arg()是QString类中的一个静态函数，使用它就可以在字符串中使用变量了。其中x()和y()分别用来返回鼠标光标所在位置的x和y坐标值。这样，当鼠标在界面上点击时，按钮就会显示出当前鼠标的坐标值。效果如下图所示。
+bq. 除了鼠标按下事件，还有鼠标释放、双击、移动、滚轮等事件，其处理方式与这个例子是相似的。
+
+二、键盘事件
+***
+
+bq. 1.首先在widget.h中添加protected函数声明：
+bq. void keyPressEvent(QKeyEvent *);
+
+bq. 2.然后到widget.cpp中添加头文件包含：
+bq. #include <QKeyEvent>
+
+bq. 3.最后添加键盘按下事件处理函数的定义：
+bq. void Widget::keyPressEvent(QKeyEvent *e)
+bq. {
+bq.    int x = ui->pushButton->x();
+bq.    int y = ui->pushButton->y();
+bq.    switch (e->key())
+bq.    {
+bq.    case Qt::Key_W : ui->pushButton->move(x, y-10); break;
+bq.    case Qt::Key_S : ui->pushButton->move(x, y+10); break;
+bq.    case Qt::Key_A : ui->pushButton->move(x-10, y); break;
+bq.    case Qt::Key_D : ui->pushButton->move(x+10, y); break;
+bq.    }
+bq. }
